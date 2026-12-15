@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+		<title>Tufts</title>
+		<meta name="description" content="Tufts">
+		<meta name="author" content="Emmanuel Hartman">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+		<!-- Reveal.js & Styles -->
+		<link rel="stylesheet" href="../../revealjs/dist/reset.css">
+		<link rel="stylesheet" href="../../revealjs/dist/reveal.css">
+		<link rel="stylesheet" href="../../revealjs/dist/theme/H2_Talk.css" id="theme">
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+		<link rel="stylesheet" href="../../revealjs/plugin/highlight/monokai.css">
+
+		<!-- Three.js and PLY Loader -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/PLYLoader.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+
+		<style>
+		.reveal section p {
+			display: inline-block;
+			font-size: 0.5em;
+			line-height: 1.2em;
+			text-align: left;
+			vertical-align: top;
+			margin: 0;
+			padding: 0;
+			margin-bottom: .2em;
+		}
+
+		sub {
+			font-size: 0.2em;
+		}
+
+		div.title {
+			vertical-align: middle;
+			display: inline-block;
+			border-radius: 10px;
+			width: 100%;
+			border: 1px solid #000000;
+			background-color: rgba(133, 167, 255, 0.8);
+			padding: 0px 10px 2px 10px;
+		}
+
+		div.btitle {
+			width: 100%;
+			font-size: 0.6em;
+			background-color: #7878ff;
+			border-radius: 5px;
+			padding: 0px 10px 2px 10px;
+		}
+
+		div.b {
+			width: 100%;
+			background-color: #cccccc;
+			border-radius: 10px;
+			padding: 0px 10px 0px 0px;
+			font-size: 0.5em;
+			line-height: 1.2em;
+		}
+
+		div.bbody {
+			width: 100%;
+			background-color: #cccccc;
+			border-radius: 10px;
+			padding: 0px 10px 10px 10px;
+		}
+
+		table, tbody, tr, th, td {
+			background-color: rgba(0, 0, 0, 0.0) !important;
+		}
+
+        /* ---- Four panels filling the slide ---- */
+        .reveal .slides section .panel-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1.2fr 1fr;
+            gap: 0px 16px;
+            width: calc(100% + 96px);
+            margin-left: -48px;
+            height: 650px;
+        }
+
+        .reveal .slides section .panel {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background-color: #ffffff;
+            border: 2px solid #7878ff;
+            border-radius: 10px;
+        }
+
+        .reveal .slides section .panel .btitle { border-radius: 7px 7px 0 0; }
+
+        .reveal .slides section .panel .bbody {
+            background-color: #ffffff;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .reveal .slides section .pmain {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 1px;
+            min-height: 0;
+        }
+
+        .reveal .slides section .pfigs {
+            flex: 0 0 50%;
+            max-width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+        }
+
+        .reveal .slides section .pfigs1 {
+            flex: 0 0 100%;
+            max-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .reveal .slides section .pfigs.wide { flex-basis: 46%; max-width: 46%; }
+
+        .reveal .slides section .pfigs img {
+            min-width: 0;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .reveal .slides section .pfigs.two img { max-width: 50%; }
+
+        .reveal .slides section .pfigs canvas.gif-still {
+            min-width: 0;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            margin: 0;
+        }
+
+        /* Stacked figures: one on top, a row of two below */
+        .reveal .slides section .pfigcol {
+            flex: 0 0 44%;
+            max-width: 44%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 0;
+        }
+
+        .reveal .slides section .pfigcol > img {
+            flex: 0 1 auto;
+            min-height: 0;
+            max-width: 100%;
+            max-height: 36%;
+            object-fit: contain;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .reveal .slides section .pfigcol .pfigs { flex: 1 1 0; width: 100%; max-width: 100%; height: auto; min-height: 0; }
+
+        /* Animation on top of a row of three images */
+        .reveal .slides section .pfigstack {
+            flex: 0 0 52%;
+            max-width: 52%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-height: 0;
+        }
+
+        .reveal .slides section .pfigstack > img,
+        .reveal .slides section .pfigstack > canvas.gif-still {
+            flex: 0 1 auto;
+            min-height: 0;
+            max-width: 100%;
+            max-height: 46%;
+            object-fit: contain;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .reveal .slides section .pfigrow {
+            flex: 1 1 0;
+            width: 100%;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .reveal .slides section .pfigrow img {
+            flex: 1 1 0;
+            min-width: 0;
+            max-width: 33%;
+            max-height: 100%;
+            object-fit: contain;
+            margin: 0;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+        }
+
+        /* ---- Greyed-out panel on the outline slides ---- */
+        .reveal .slides section .panel.dim { filter: grayscale(1); border-color: #cccccc; }
+        .reveal .slides section .panel.dim > * { opacity: 0.4; }
+		</style>
+	</head>
+
+	<body>
+
+		<div class="reveal">
+			<div class="slides">
+				$\renewcommand{\Diff}{\mathcal{D}}\newcommand{\dist}{\mathrm{dist}}\renewcommand{\Imm}{\mathcal{I}}\newcommand{\Shape}{\mathcal{S}}\newcommand{\R}{\mathbb{R}}\newcommand{\vol}{\operatorname{vol}}\newcommand{\Vol}{\mathrm{Vol}}\newcommand{\Var}{V}$
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4> Scalable Computational Geometric Data Analysis : Transport <br> Distances, Registration Frameworks, and Invariant Deep Learning</h4>
+					<hr>
+					<div class="row" style="margin-top: 100px;">
+					<div class="col-md-2" align="left" markdown="1">
+					</div>
+					<div class="col-md-8" align="center" markdown="1">
+						<p align="center">Emmanuel Hartman<br>
+						University of Houston<br></p><hr><p align="center"> Tufts University, 21 December 2026</p>
+					</div>
+					<div class="col-md-2" align="left" markdown="1">
+					</div>
+					</div>
+					<div class="row" style="margin-top: 100px;">
+					<div class="col-md-4" align="left" markdown="1">
+						<img src="figs/nsf.png" height="120px" />
+					</div>
+					<div class="col-md-4" align="center" markdown="1">
+					</div>
+					<div class="col-md-4" align="right" markdown="1">
+						<img src="figs/uh_red.png" height="120px" />
+					</div>
+					</div>
+					</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left"> Part I. Research Overview </h4>
+					</textarea>
+				</section>
+
+                <!-- Outline 1 of 4: Optimal Transport greyed out -->
+                <section>
+                    <div class="panel-grid">
+
+                        <!-- H2 surface match -->
+                        <div class="panel">
+                            <div class="btitle">Riemannian Shape Analysis</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/skulls.gif" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/display_error_pami_bare.png" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SRNF & WFR -->
+                        <div class="panel dim">
+                            <div class="btitle">Optimal Transport</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigcol">
+                                        <div class="pfigs two">
+                                            <img src="figs/chess_example.png" alt="Chess knight surfaces">
+                                            <img src="figs/gorilla0_convex.png" alt="Gorilla surface and convex surface">
+                                        </div>
+                                    </div>
+                                    <div class="pfigstack">
+                                        <img src="figs/WFRgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures">
+                                        <div class="pfigrow">
+                                            <img src="figs/lake.png" alt="Lake at sunset">
+                                            <img src="figs/venice.png" alt="Venice canal">
+                                            <img src="figs/transfered.png" alt="Lake with colors transferred from Venice">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SVarM -->
+                        <div class="panel dim">
+                            <div class="btitle">Invariant Geometric Deep Learning</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/separator.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/GA.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clinical translation -->
+                        <div class="panel dim">
+                            <div class="btitle"> Graphics Applications &amp; Clinical Risk Stratification</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs1">
+                                        <!-- Placeholder: LAA clustering figure. Replace with a figure from the JACC paper. -->
+                                        <img src="figs/fx1.jpg" alt="Mean shapes of morphology clusters">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Riemannian Shape Analysis</h4><hr>
+                    <div class="row" align="left">
+                    <p align="left">Model complex geometric data as points on an infinite dimensional non-Euclidean manifolds.</p>
+                    </div>
+                    <div class="row">
+                    <div class="col-md-4" markdown="1" align="center">
+                        <img src="figs/OptOrbits1.png" width="100%" />
+                    </div>
+                    <div class="col-md-1" markdown="1" align="center">
+                    </div>
+                    <div class="col-md-7" markdown="1" align="center">
+                    <div class="row" align="left">
+                        <div class="col-md-8" markdown="1" align="left">
+                        <p>Parameterization Invariance</p>
+                        <p align="left"><sub>The manifold of shape is defined as a quotient space which factors out reparameterization as well as rigid motions. </sub></p>
+                        </div>
+                        <div class="col-md-4" markdown="1" align="left">
+                        </div>
+                    </div>
+                    <div class="row" align="left">
+                        <div class="col-md-8" markdown="1" align="left">
+                        <p>Geodesic Distances</p>
+                        <p><sub>Measures minimal deformation energy to compute the distance between two shapes. </sub></p>
+                        </div>
+                        <div class="col-md-4" markdown="1" align="center">
+                            <img src="figs/skulls.gif" width="60%" />
+                        </div>
+                    </div>
+                    <div class="row" align="left">
+                        <div class="col-md-8" markdown="1" align="left">
+                        <p>Statistics</p>
+                        <p><sub>Enables computation of Frechet means and tangent PCA. </sub></p>
+                        </div>
+                        <div class="col-md-4" markdown="1" align="center">
+                            <img src="figs/FrechetMean.png" width="60%" />
+                        </div>
+                    </div>
+                    </div>
+                    </div>
+					</textarea>
+				</section>
+
+                <!-- Outline 2 of 4: Riemannian Shape Analysis greyed out -->
+                <section>
+                    <div class="panel-grid">
+
+                        <!-- H2 surface match -->
+                        <div class="panel dim">
+                            <div class="btitle">Riemannian Shape Analysis</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/skulls.gif" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/display_error_pami_bare.png" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SRNF & WFR -->
+                        <div class="panel">
+                            <div class="btitle">Optimal Transport</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigcol">
+                                        <div class="pfigs two">
+                                            <img src="figs/chess_example.png" alt="Chess knight surfaces">
+                                            <img src="figs/gorilla0_convex.png" alt="Gorilla surface and convex surface">
+                                        </div>
+                                    </div>
+                                    <div class="pfigstack">
+                                        <img src="figs/WFRgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures">
+                                        <div class="pfigrow">
+                                            <img src="figs/lake.png" alt="Lake at sunset">
+                                            <img src="figs/venice.png" alt="Venice canal">
+                                            <img src="figs/transfered.png" alt="Lake with colors transferred from Venice">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SVarM -->
+                        <div class="panel dim">
+                            <div class="btitle">Invariant Geometric Deep Learning</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/separator.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/GA.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clinical translation -->
+                        <div class="panel dim">
+                            <div class="btitle"> Graphics Applications &amp; Clinical Risk Stratification</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs1">
+                                        <!-- Placeholder: LAA clustering figure. Replace with a figure from the JACC paper. -->
+                                        <img src="figs/fx1.jpg" alt="Mean shapes of morphology clusters">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Optimal Transport</h4><hr>
+                    <div class="row">
+                    <div class="col-md-7" markdown="1" align="center">
+                    </div>
+                    <div class="col-md-1" markdown="1" align="center">
+                    </div>
+                    <div class="col-md-4" markdown="1" align="center">
+                        <img src="figs/gorilla0_convex.png" width="40%" /><br>
+                    </div>
+                    </div>
+					</textarea>
+				</section>
+
+                <!-- Outline 3 of 4: Invariant Geometric Deep Learning greyed out -->
+                <section>
+                    <div class="panel-grid">
+
+                        <!-- H2 surface match -->
+                        <div class="panel dim">
+                            <div class="btitle">Riemannian Shape Analysis</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/skulls.gif" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/display_error_pami_bare.png" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SRNF & WFR -->
+                        <div class="panel dim">
+                            <div class="btitle">Optimal Transport</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigcol">
+                                        <div class="pfigs two">
+                                            <img src="figs/chess_example.png" alt="Chess knight surfaces">
+                                            <img src="figs/gorilla0_convex.png" alt="Gorilla surface and convex surface">
+                                        </div>
+                                    </div>
+                                    <div class="pfigstack">
+                                        <img src="figs/WFRgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures">
+                                        <div class="pfigrow">
+                                            <img src="figs/lake.png" alt="Lake at sunset">
+                                            <img src="figs/venice.png" alt="Venice canal">
+                                            <img src="figs/transfered.png" alt="Lake with colors transferred from Venice">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SVarM -->
+                        <div class="panel">
+                            <div class="btitle">Invariant Geometric Deep Learning</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/separator.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/GA.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clinical translation -->
+                        <div class="panel dim">
+                            <div class="btitle"> Graphics Applications &amp; Clinical Risk Stratification</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs1">
+                                        <!-- Placeholder: LAA clustering figure. Replace with a figure from the JACC paper. -->
+                                        <img src="figs/fx1.jpg" alt="Mean shapes of morphology clusters">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Invariant Geometric Deep Learning</h4><hr>
+					</textarea>
+				</section>
+
+                <!-- Outline 4 of 4: Applications greyed out -->
+                <section>
+                    <div class="panel-grid">
+
+                        <!-- H2 surface match -->
+                        <div class="panel dim">
+                            <div class="btitle">Riemannian Shape Analysis</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/skulls.gif" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/display_error_pami_bare.png" alt="Matching and interpolation of skull surfaces">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SRNF & WFR -->
+                        <div class="panel dim">
+                            <div class="btitle">Optimal Transport</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigcol">
+                                        <div class="pfigs two">
+                                            <img src="figs/chess_example.png" alt="Chess knight surfaces">
+                                            <img src="figs/gorilla0_convex.png" alt="Gorilla surface and convex surface">
+                                        </div>
+                                    </div>
+                                    <div class="pfigstack">
+                                        <img src="figs/WFRgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures">
+                                        <div class="pfigrow">
+                                            <img src="figs/lake.png" alt="Lake at sunset">
+                                            <img src="figs/venice.png" alt="Venice canal">
+                                            <img src="figs/transfered.png" alt="Lake with colors transferred from Venice">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SVarM -->
+                        <div class="panel dim">
+                            <div class="btitle">Invariant Geometric Deep Learning</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs">
+                                        <img src="figs/separator.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                    <div class="pfigs">
+                                        <img src="figs/GA.png" alt="Linear separator on the space of varifolds">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clinical translation -->
+                        <div class="panel">
+                            <div class="btitle"> Graphics Applications &amp; Clinical Risk Stratification</div>
+                            <div class="bbody">
+                                <div class="pmain">
+                                    <div class="pfigs1">
+                                        <!-- Placeholder: LAA clustering figure. Replace with a figure from the JACC paper. -->
+                                        <img src="figs/fx1.jpg" alt="Mean shapes of morphology clusters">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Graphics Applications & Clinical Risk Stratification</h4><hr>
+                    <div class="row">
+                    <div class="col-md-5" markdown="1" align="center">
+                         <img src="figs/animate.gif" width="100%" /><br> <img src="figs/animate2.gif" width="100%" />
+                    </div>
+                    <div class="col-md-1" markdown="1" align="center">
+                    </div>
+                    <div class="col-md-5" markdown="1" align="center">
+					<img src="figs/hearts_results.png" width="100%" /><br><br>
+					<img src="figs/fx1.jpg" width="100%" />
+                    </div>
+                    </div>
+					</textarea>
+				</section>
+		
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left"> Part II. Relaxed Geodesics Boundary Value Problems For Surface Registration</h4>
+					</textarea>
+				</section>
+
+				
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Shape Space and Parameterization Invariance</h4><hr>
+
+					<div class="col-md-12" markdown="1" align="left" vertical-align="center"><p>Let $M$ be a smooth oriented Riemannian manifold.<br><br></p></div>
+					<div class="col-md-7" markdown="1" align="left" vertical-align="center"><p>
+						<b>Parameterized Objects :</b> bi-Lipschitz regular embedding from $M$ to $\R^n$ <br>$$\mathcal{I} := \operatorname{Emb}_{\text{Lip}}(M,\R^n)$$<br>
+						<b>Reparameterization Group :</b> orientation preserving bi-Lipschitz homeomorphism of $M$ <br>$$\mathcal{D} := \operatorname{Diff}_{\text{Lip}}(M)$$<br>
+						<b>Shape Space:</b> We consider the space of shapes as the quotient space of equivalence classes. <br>$$\mathcal{S} := \mathcal{I}/\mathcal{D}$$ $$[q]=\{q \circ \gamma: \ \gamma \in \mathcal{D}\}$$<br><br></p>
+						<div class="fragment" data-fragment-index="2"> <p>How can we analyze geometric data only measuring variations orthogonal to the fibers of $\mathcal{D}$?</p></div></div>
+					<div class="col-md-5" markdown="1" align="left" vertical-align="center"><br><img src="figs/shape_space.png" width="100%" /></div>
+					</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+						<h4 align="left">Intrinsic Riemannian Metrics on Shape Space</h4><hr>
+						<div class="row" align="left">
+						<div class="col-md-5" markdown="1" align="left">
+						<p>
+						Our goal now is to equip the manifold $\Imm$ with a Riemannian metric $G$ that is invariant to the the action of $\Diff$ i.e.
+						\begin{multline}
+						\text{for }  q\in \Imm, \; h,k\in T_q\Imm, \; \gamma\in\Diff,\\\qquad
+						G_q(h,k)=G_{q\circ \gamma}(h\circ\gamma,k\circ\gamma). \qquad (*)
+						\end{multline}<br><br>
+						Given a metric satisfying (*), we will consider the quotient metric via the projection $\pi:\Imm\to \Shape$.<br><br><br>
+						The choice of metric is not as simple as it seems!
+						</p>
+						</div>
+						<div class="col-md-1" markdown="1" align="center">
+						</div>
+						<div class="col-md-6" markdown="1" align="center">
+						 <div class="r-stack">
+							<span class="fragment fade-out">
+							</span>
+							<span class="fragment current-visible" align="left">
+								<p align="center"><b>Parameterization Invariant L$^2$</b></p><br>
+								<p>
+								A straightforward metric statisfying (*) is
+								$$G_q(h,k) = \int_M \langle h,k\rangle \, d\vol_q.$$
+								</p>
+								<p>
+								This metric on $\Imm$ induces a vanishing geodesic distance [1].<br>
+								</p>
+							</span>
+							<span class="fragment current-visible">
+								<p align="center"><b>SRNF and a family of 1st order metrics [2]</b></p>
+								<p>Another proposed metric, which overcomes the vanishing distance on $\Imm$ measures the change in normal vector and local area.<br></p><br>
+								<img src="figs/chess_example.png" width="30%" /><img src="figs/gorilla0_convex.png" width="20%" /><br>
+								<p>The geodesic distance can become degenerate in $\Shape$ [3,4].</p>
+							</span>
+							<span class="fragment current-visible">
+								<p><b>H$^1$ and H$^2$ metrics [5,6]</b></p>
+								<p> Su et al. [5] proposed a 4-parameter family of first order Sobolev metrics which (for non-zero parameters) is non-degenerate on $\Imm$ and induces a non-degenerate geodesic distance on $\Shape$. <br><br> 
+								In later work [6], we also considered an approach which uses a 6-parameter family of second order metrics which contains as a sub family the metrics of [5]. 
+								</p>
+								<p><small>\begin{multline*}
+								G_q(h,k)=\int_M\bigg( \overbrace{a_1 g_q^{-1}(dh_m,dk_m) +b_1g_q^{-1}(dh_+,dk_+)+ c_1g_q^{-1}(dh_\bot,dk_\bot)+ d_1 g_q^{-1}(dh_0,dk_0)}^{[5]}+\\
+								\underbrace{a_0 \langle h,k \rangle + a_2 \langle\Delta_q h,\Delta_q k\rangle}_{[6]}\bigg)\vol_q.
+								\end{multline*}</small></p>
+							</span>
+						</div>
+						</div>
+						</div>						
+						<hr>
+						<p><small>[1] Michor, Mumford. <i>Vanishing Geodesic Distance on Spaces of Submanifolds and Diffeomorphisms</i></small><br>
+						<small>[2] Jermyn, Klassen, Srivastava. <i>Elastic Shape Matching of Parameterized Surfaces Using Square Root Normal Fields</i></small><br>
+						<small>[3] Klassen, Michor. <i>Closed surfaces with different shapes that are indistinguishable by the SRNF</i></small><br>
+						<small>[4] Hartman, Bauer, Klassen. <i>Square root normal fields for Lipschitz surfaces and the Wasserstein Fisher Rao metric</i></small><br>
+						<small>[5] Su, Bauer, Preston, Laga, Klassen. <i>Shape analysis of surfaces using general elastic metrics</i></small><br>
+						<small>[6] Hartman, Sukurdeep, Klassen, Charon, Bauer. <i>Elastic shape analysis of surfaces with second-order sobolev metrics: a comprehensive numerical framework</i></small><br>
+						<small>+ many more</i></small></p>
+						</div>
+					</textarea>
+				</section>	
+				
+				
+				<section data-markdown>
+					<textarea data-template>
+						<h4 align="left">Geodesics in $\Shape$</h4><hr>
+						<div class="row">
+						<div class="col-md-8" markdown="1" align="left">
+						<p>
+						The geodesic (psuedo) distance associated with $G$ on $\Imm$ is given by
+						\begin{multline*}
+						d^{\Imm}(q_0,q_1)=\inf\limits_{q\in \mathcal{P}_{q_0}^{q_1}} \int_0^1\sqrt{G_{q(t)}(\partial_t q(t),\partial_t q(t))} dt\\
+						\text{ where }
+						\mathcal P_{q_0}^{q_1}:= \left\{C^{\infty}([0, 1], \Imm): q(0) = q_0, q(1) = q_1\right\}.
+						\end{multline*}<br>
+						Given a metric satisfying (1), the projection $\pi:\Imm\to \Shape$ is a Riemannian submersion and the geodesic distance corresponds to a distance on $\Shape$ via
+						\begin{multline}
+						d^{\Shape}([q_0],[q_1])=\inf_{\gamma\in \Diff} d^{\Imm}(q_0,q_1\circ\gamma)\\
+						=\inf_{\gamma\in \Diff}\inf\limits_{q\in \mathcal{P}_{q_0}^{q_1\circ\gamma}} \int_0^1\sqrt{G_{q(t)}(\partial_t q(t),\partial_t q(t))} dt.
+						\end{multline}
+						The optimization problem is complex, but leads to paths in $\Imm$ which are horizontal to the orbits of $\Diff.$
+						</p>
+						</div>
+						<div class="col-md-4" markdown="1" align="center">
+							<img src="figs/OptOrbits1.png" width="90%" />
+						</div>
+						</div>
+					</textarea>
+				</section>
+
+
+				<section data-markdown>
+					<textarea data-template>
+						<h4 align="left">Relaxed Matching Frameworks</h4><hr>
+						<div class="row">
+							<div class="col-md-8" markdown="1" align="left">
+								<p>
+								A loss $\Gamma:\Imm\times\Imm \to \R$ is consider parameterization-blind if 
+								\begin{multline}
+								\text{for }  p,q\in \Imm, \gamma_0,\gamma_1\in\Diff, \qquad
+								\Gamma(p,q) = \Gamma(p\circ\gamma_0,q\circ\gamma_1).\qquad (**)
+								\end{multline}
+								Such a loss enables a relaxed matchinbg approach where optimization is taken of over all paths in $\Imm$ with an additional parameterization-blind loss between the endpoints of the path and the source and target shape. This relaxed problem is given by<br><br>
+								$\inf\limits_{q\in C^\infty([0,1],\Imm)} \displaystyle\int_0^1 G_{q(t)}(\partial_t q(t),\partial_t q(t)) dt + \lambda_0 \Gamma(q(0), q_0) + \lambda_1 \Gamma(q(1), q_1)$.
+							</div>
+							<div class="col-md-4" markdown="1" align="center">
+							<img src="figs/OptOrbits_RelaxedEnds.png" width="90%" /><br>
+							</div>
+							</div>
+					</textarea>
+				</section>
+				<section data-markdown>
+				<textarea data-template>
+				<h4 align="left">Varifold Representations of Geometric Data$^{1,2,3,4}$</h4><hr>
+				<div class="row">
+				<div class="col-md-6" markdown="1" align="left" vertical-align="center"><p>   We consider the space of varifolds, $\mathcal{V}$, given by the positive Radon measure on $\R^3 \times S^2$ where $S^2$ denotes the unit sphere.<br><br>
+				Any $q\in \mathcal{I}$ can be canonically mapped to a varifold given by the pushforward measure $\mu_q : =(q,v_q)_*\vol_q \in \mathcal{V}$ where $v_q$ denotes the unit normal vector field and $\vol_q$ is the area measure on $M$.</p><br>
+				<div class="fragment" data-fragment-index="2"><div class="b" align="left"><div class="bbody" align="left"><b>Theorem 1.</b> For any $q\in \mathcal{I}$ and $\gamma\in\mathcal{D}$, it holds that $ \mu_{q\circ\gamma}=\mu_q$.
+				Consequently, one obtains a well-defined map $[q] \in \mathcal{S} \mapsto \mu_q \in \mathcal{V}$ which, in addition, is injective.
+				</div></div></div>
+				<div class="fragment" data-fragment-index="3"><p><br>We can equip the space $\mathcal{V}$ with and RKHS norm denoted by $\|\cdot\|_\mathcal{V}$.
+				The computation of this norm can be made very effecient in practice, making it a natural candidate for a parameterization blind data loss term.
+				</p></div></div>
+				<div class="col-md-6" markdown="1" align="center" vertical-align="center"><img src="figs/varifold_representations2.png" width="30%" /><p>$\qquad$</p><img src="figs/curve_vari.png" width="20%" /> <p><br>$$ \qquad\mu_q \approx \sum_{f\in F}a_f \delta_{(c_f,n_f)}$$</p><br><br> <img src="figs/varifold_representations.png" width="100%" /></div>
+				</div>
+				</div>
+				<hr>
+				<div class="row">
+				<p align="left"><sub>[1] Charon & Trouvé. "The varifold representation of nonoriented shapes for diffeomorphic registration."</sub><br>
+				<sub>[2] Kaltenmark, et al. "A general framework for curve and surface comparison and registration with oriented varifolds."</sub><br>
+				<sub>[3] Feydy et al. "Optimal transport for diffeomorphic registration"</sub><br>
+				<sub>[4] Roussillon & Glaunès. "Representation of surfaces with normal cycles and application to surface registration."</sub><br></p>
+				</div>
+				</textarea>
+				</section>		
+
+
+				<section data-markdown>
+					<textarea data-template>
+						<h4 align="left">Solutions to Relaxed Geodesic Boundary Value Problem </h4><hr>
+						<div class="row" align="left"><p></p>
+							<div class="col-md-5" markdown="1" align="left">
+								<p>	Thus, our relaxed matching energy between $q_0$ and $q_1$ becomes</p><p>
+								$\inf\limits_{q\in C^\infty([0,1],\Imm)} \displaystyle\int_0^1 G_{q(t)}(\partial_t q(t),\partial_t q(t)) dt $ <br> $ \qquad+ \lambda_0 ||\mu_{q_0}-\mu_{q(0)}||^2_{\mathcal{V}} + \lambda_1 ||\mu_{q_1}-\mu_{q(1)}||^2_{\mathcal{V}}$ <br><br>  with choices of the balancing parameters $\lambda_0$ and $\lambda_1$.
+								</p> 
+							</div>
+							<div class="col-md-4" markdown="1" align="right"><img src="figs/cat.gif" width="80%" /><br><img src="figs/ankle.gif" width="35%"/><img src="figs/pose_and_body.gif" width="35%"/></div>
+							<div class="col-md-3" markdown="1" align="left"><img src="figs/faces.gif" width="75%"/> <img src="figs/skulls.gif" width="75%" /></div>
+							</div><hr><p align="left"><sub>[1] Hartman, Sukurdeep et al. “Elastic Shape Analysis of Surfaces with Second-Order Sobolev Metrics: A Comprehensive Numerical Framework”.</sub><br></p>
+					</textarea>
+				</section>
+		
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left"> Part III. Parameterization Invariant Deep Learning</h4>
+					</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Varifold Representations of Geometric Data$^{1,2,3,4}$</h4><hr>
+					<div class="row">
+					<div class="col-md-6" markdown="1" align="left" vertical-align="center"><p> We consider the space of varifolds, $\mathcal{V}$, given by the positive Radon measure on $\R^n \times S^{n-1}$.<br><br>
+					Any $q\in \mathcal{I}$ can be canonically mapped to a varifold given by the pushforward measure $\mu_q : =(q,v_q)_*\vol_q \in \mathcal{V}$ where $v_q$ denotes the unit normal vector field and $\vol_q$ is the area measure on $M$.</p><br>
+					<div class="b" align="left"><div class="bbody" align="left"><b>Theorem 1.</b> For any $q\in \mathcal{I}$ and $\gamma\in\mathcal{D}$, it holds that $ \mu_{q\circ\gamma}=\mu_q$.
+					Consequently, one obtains a well-defined map $[q] \in \mathcal{S} \mapsto \mu_q \in \mathcal{V}$ which, in addition, is injective.
+					</div></div>
+					<div class="fragment" data-fragment-index="1"><p>By the Riesz-Markov-Kakutani representation theorem, $\mathcal{V}$ is the dual of $C_0(\R^n\times S^{n-1},\R)$. The duality bracket between $\mathcal{V}$ and $C_0(\R^n \times S^{n-1},\R)$ is given by $$\langle \mu , h\rangle = \int_{\R^n \times S^{n-1}} h(x,v) d\mu(x,v).$$
+					</p></div></div>
+					<div class="col-md-6" markdown="1" align="center" vertical-align="center"><img src="figs/varifold_representations2.png" width="30%" /><p>$\qquad$</p><img src="figs/curve_vari.png" width="20%" /> <p><br>$$ \qquad\mu_q \approx \sum_{f\in F}a_f \delta_{(c_f,n_f)}$$</p><br><br> <img src="figs/varifold_representations.png" width="100%" /></div>
+					</div>
+					<div class="row"><hr>
+					<p align="left"><sub>[1] Charon & Trouvé. "The varifold representation of nonoriented shapes for diffeomorphic registration."</sub><br>
+					<sub>[2] Kaltenmark, et al. "A general framework for curve and surface comparison and registration with oriented varifolds."</sub><br>
+					<sub>[3] Feydy et al. "Optimal transport for diffeomorphic registration"</sub><br>
+					<sub>[4] Roussillon & Glaunès. "Representation of surfaces with normal cycles and application to surface registration."</sub><br></p>
+					</div>
+					</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Test Functions as Parameterization Invariant Features</h4><hr>
+					<div class="row">
+					<div class="col-md-5" markdown="1" align="left" vertical-align="center">
+						<p>Recall that for $h\in C_0(\R^n\times S^{n-1}), q\in\Imm, \gamma\in \Diff$,
+						\begin{equation*}
+							\langle\mu_q,h \rangle = \langle\mu_{q\circ \gamma}, h\rangle.
+						\end{equation*}
+						Thus, for a collection of test functions $h_1,...,h_N$,
+						$$\Psi(\mu_q) = \begin{bmatrix}
+						\langle \mu_q, h_1 \rangle \\
+						\langle \mu_q, h_2 \rangle \\
+						\vdots \\
+						\langle \mu_q, h_N \rangle
+						\end{bmatrix} \in \R^N$$ is a
+						fixed-dimensional, parameterization-invariant, feature vector representing $q$.<br><br>
+						</p>
+						<div class = "fragment" data-fragment-index="1" >
+						<div style="border: 4px solid #4a90e2; padding: 12px 15px; border-radius: 6px; background-color: rgba(74, 144, 226, 0.08);" align="center">
+							<p text-align="center" style="margin: 0; font-weight: 500;">What can we learn from such <br> a representation of a shape?</p>
+						</div>
+						</div>
+					</div>
+					<div class="col-md-7" markdown="1" align="center" vertical-align="center">
+						<img src="figs/PI_feature_vector.png" width="70%" />
+						<div class = "fragment" data-fragment-index="2">
+							<div class="b" align="left"><div class="bbody" align="left"><b>Theorem 4 (Universal Approximation Theorem).</b> Let $\sigma: \R \rightarrow \R$ be a continuous non-polynomial function, $C$ a weak-* compact subset of $\mathcal{V}$ and $\psi:C \rightarrow \R$ a weak-* continuous function on $C$. Then for any $\varepsilon >0$, there exist $N \in \mathbb{N}$, $(h_k)_{k=1,\ldots,N}$ in $C_0(\R^n \times S^{n-1},\R)$, $(\beta_k) \in \R^N$ and $(c_k) \in \R^{N}$ such that for all $\mu \in C$:
+							\begin{equation*}
+							\left|\psi(\mu) - \sum_{k=1}^{r} c_k \sigma(\langle \mu, h_k \rangle + \beta_k) \right| \leq \varepsilon.
+							\end{equation*}
+							</div></div>
+						</div>
+					</div>
+					</div>
+					</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Leaf Classification on Flavia</h4><hr>
+					<div class="col-md-12" align="left">
+					<div class="col-md-7" align="left" style="flex:0 0 65%; font-size:0.9em;">
+					<p class="fragment fade-up" data-fragment-index="1" style="margin:0;"><strong>Task.</strong> Classify 32 leaf species from boundary curves of leaves in the Flavia dataset. </p>
+					<center><img class="fragment fade-up" data-fragment-index="1" src="figs/Classify.png" width="60%" /></center>
+					<p class="fragment fade-up" data-fragment-index="2" style="margin:0;"><strong>Stage 1: Embedding.</strong> Train \(\Psi^\theta\) alone with the <strong>triplet loss</strong>. This promotes clustering of same-class samples in the linear encoding space.<br><br> On the right, we display the two principal components of the learned embedding for oriented varifolds.<br><br> </p>
+					<p class="fragment fade-up" data-fragment-index="3" style="margin:0;"><strong>Stage 2: Classifier.</strong> <strong>Freeze</strong> \(\theta\) and train a nonlinear head \(C^{\theta'}\) on the fixed embeddings with <strong>cross-entropy</strong> over the species labels for a final classification. <br><br></p> <hr class="fragment fade-up" data-fragment-index="4">
+					<p class="fragment fade-up" data-fragment-index="4" style="margin:0;">With ~15k trainable parameters this method attains an accuracy of 98%. </p>
+					</div>
+					<div class="col-md-5" align="center" style="flex:0 0 35%; font-size:0.45em;">
+					<img class="fragment fade-up" data-fragment-index="2" src="figs/flavia.png" width="90%" /> <br><br>
+					<sub><em>The first two principle components of $\Psi^\theta(\mu)$ for the testing set along with selected examples from the data.</em></sub>
+					<div class="fragment fade-up" data-fragment-index="4">
+					</div>
+					</div>
+					</div>
+					</textarea>
+				</section>                
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Regression on SMPL-X Parameters </h4><hr>
+					<div class="row">
+					<div class="col-md-6" markdown="1" align="left">
+						<p>SMPL‐X [1] is a parametric human body model which takes parameters $p$ and produces a mesh with 10,475 vertices and a fixed simplicial structure.<br><br> From an arbitrary mesh, $q$,  our model predicts the SMPL-X parameters $\hat{p}$ such that$$\operatorname{SMPL-X}(\hat{p})\approx q.$$
+						 With only ~41k trainable parameters we attain a mean vertex error of 3.02cm.</p>
+						<p>Our accuracy is comparable to state-of-the-art methods [2], but requires $22\times$ less trainable parameters. <br><br>
+					</p>
+					</div>
+					<div class="col-md-6" markdown="1" align="center"><img src="figs/autoencoder.png" width="60%" /><br><br><img src="figs/amass_faust.png" width="60%" /></div></div>
+				<div class="row"><hr>
+					<p align="left"><sub>[1] Pavlakos et al., "Expressive Body Capture: 3D Hands, Face, and Body from a Single Image" </sub><br>
+					<sub>[2] Feng et al., "Generalizing Neural Human Fitting to Unseen Poses With Articulated SE(3) Equivariance"</sub><br></p>
+				</div>
+				</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left"> Part IV. Ongoing and Future Directions  </h4>
+					</textarea>
+				</section>
+                
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Effecient Solvers For Geodesics in the Space of Shapes</h4><hr>
+					</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Optimal Transport for Measure Representations of Geometric Data</h4><hr>
+					</textarea>
+				</section>
+                
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Continued Work With (Geometric) Measure Based Deep Learning </h4><hr>
+					</textarea>
+				</section>
+                
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Applications to Real World Problem</h4><hr>
+					</textarea>
+				</section>
+
+
+
+			</div>
+		</div>
+
+		<script src="../../revealjs/dist/reveal.js"></script>
+		<script src="../../revealjs/plugin/zoom/zoom.js"></script>
+		<script src="../../revealjs/plugin/notes/notes.js"></script>
+		<script src="../../revealjs/plugin/search/search.js"></script>
+		<script src="../../revealjs/plugin/markdown/markdown.js"></script>
+		<script src="../../revealjs/plugin/highlight/highlight.js"></script>
+		<script src="../../revealjs/plugin/math/math.js"></script>
+		<script>
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				center: true,
+				hash: true,
+				width: 1280,
+				height: 720,
+				plugins: [ RevealMath.MathJax2, RevealZoom, RevealNotes, RevealSearch, RevealMarkdown, RevealHighlight ]
+			});
+		</script>
+
+		<script>
+			/* GIFs in greyed-out panels are replaced by a still of their first frame. */
+			document.querySelectorAll('.panel.dim img[src$=".gif"]').forEach(function (img) {
+				var first = new Image();
+				first.onload = function () {
+					var still = document.createElement('canvas');
+					still.className = 'gif-still';
+					still.width = first.naturalWidth;
+					still.height = first.naturalHeight;
+					still.getContext('2d').drawImage(first, 0, 0);
+					img.replaceWith(still);
+				};
+				first.src = img.getAttribute('src');
+			});
+		</script>
+
+	</body>
+</html>

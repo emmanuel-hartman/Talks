@@ -475,11 +475,11 @@
 					<h4 align="left">(Unbalanced) Optimal Transport</h4><hr>
                     <div class="row">
                     <div class="col-md-6" markdown="1" " align="left" style="margin: 0;">                        
-                        <p style="margin: 0 0 3px 0; font-weight: 600;">Compare Distributions</p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Compare Distributions</p>
                         <p style="margin: 0; line-height: 1.35;"><sub>Traditional optimal transport compares data modeled as probability distributions. Unbalanced OT enables the comparison of distributions with different total masses.</sub></p>
-                        <p style="margin: 0 0 3px 0; font-weight: 600;">Efficient Computation without Entropy Regularization</p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Efficient Computation without Entropy Regularization</p>
                         <p style="margin: 0; line-height: 1.35;"><sub>Rewriting unbalanced optimal transport problems as a lift into the cone informs algorithms which can efficiently compute distances without the need for entropic regularization.</sub></p>
-                        <p style="margin: 0 0 3px 0; font-weight: 600;">Unbalanced Network Analysis</p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Unbalanced Network Analysis</p>
                         <p style="margin: 0; line-height: 1.35;"><sub>These ideas can be extended to measure networks and hyper-networks with provably better robustness to noise.</sub></p>
                     </div>
                     <div class="col-md-1" markdown="1" align="center">
@@ -576,12 +576,12 @@
                     <div class="row">
                         <p>Designing architectures that learn intrinsic shape properties that are unaffected by mesh sampling, node ordering, or coordinate charts.</p>
                     <div class="col-md-6" markdown="1" " align="left" style="margin: 0;">                        
-                        <p style="margin: 0 0 3px 0; font-weight: 600;">High Dimensional Data</p>
-                        <p style="margin: 0; line-height: 1.35;"><sub>Detailed representations require dense representations requiring high dimensional representations.</sub></p>
-                        <p style="margin: 0 0 3px 0; font-weight: 600;">Variable Size of Samples</p>
-                        <p style="margin: 0; line-height: 1.35;"><sub>A priori, individual data points in geometric data sets do not have a fixed dimension.</sub></p>
-                        <p style="margin: 0 0 3px 0; font-weight: 600;">Shape Preserving Variability</p>
-                        <p style="margin: 0; line-height: 1.35;"><sub>Sampling and reparameterization alter data without changing the shape. Addressing this requires that our architecture is invariant to this high (theoretically infinite) group.</sub></p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>High Dimensional Data</p>
+                        <p style="margin: 0; line-height: 1.00;"><sub>Detailed representations require dense representations requiring high dimensional representations.<br><br></sub></p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Variable Size of Samples</p>
+                        <p style="margin: 0; line-height: 1.00;"><sub>A priori, individual data points in geometric data sets do not have a fixed dimension.</sub></p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Shape Preserving Variability</p>
+                        <p style="margin: 0; line-height: 1.00;"><sub>Sampling and reparameterization alter data without changing the shape. Addressing this requires that our architecture is invariant to this high (theoretically infinite) group.</sub></p>
                     </div>
                     <div class="col-md-1" markdown="1" align="center">
                     </div>
@@ -680,7 +680,7 @@
 					<h4 align="left">Graphics Applications & Clinical Risk Stratification</h4><hr>
                     <div class="row">
                     <div class="col-md-5" markdown="1" align="center">
-                         <img src="figs/animate.gif" width="100%" /><br> <img src="figs/animate2.gif" width="100%" />
+                         <img src="figs/animate.gif" width="80%" /><br> <img src="figs/animate2.gif" width="80%" />
                     </div>
                     <div class="col-md-1" markdown="1" align="center">
                     </div>
@@ -688,6 +688,12 @@
 					<img src="figs/hearts_results.png" width="100%" /><br><br>
 					<img src="figs/fx1.jpg" width="100%" />
                     </div>
+                    </div>
+                    <div class="row">
+                        <hr><p><small>[1] Zouaouid, Cerqueirab, Arguillere, Bauer, Charon, Daoudi, Hartman. <em>Mesh-Agnostic Refinement Models for Latent Space Encoding of 3D Human Body Shapes</em></small><br>
+                        <small>[2] Yin, Ahmad, Hartman, Sukurdeep, Chen, Noh, Charon, Spragg, Trayanova. <em>AI-BASED SHAPE ANALYSIS CORRELATES LEFT ATRIAL APPENDAGE MORPHOLOGY WITH STROKE RISK IN PATIENTS WITH ATRIAL FIBRILLATION</em></small><br>
+                        <small>[3] Hartman, Jaramillo, Puelz, Doan, Molossi, Akula, Reaves-O'Neal, Sachdeva, Charon. <em>MORPHOLOGY-BASED CLUSTERING FOR RISK STRATIFICATION OF PATIENTS WITH ANOMALOUS AORTIC ORIGIN OF A RIGHT CORONARY</em></small>
+                        </p>
                     </div>
 					</textarea>
 				</section>
@@ -710,7 +716,7 @@
 						<b>Reparameterization Group :</b> orientation preserving bi-Lipschitz homeomorphism of $M$ <br>$$\mathcal{D} := \operatorname{Diff}_{\text{Lip}}(M)$$<br>
 						<b>Shape Space:</b> We consider the space of shapes as the quotient space of equivalence classes. <br>$$\mathcal{S} := \mathcal{I}/\mathcal{D}$$ $$[q]=\{q \circ \gamma: \ \gamma \in \mathcal{D}\}$$<br><br></p>
 						<div class="fragment" data-fragment-index="2"> <p>How can we analyze geometric data only measuring variations orthogonal to the fibers of $\mathcal{D}$?</p></div></div>
-					<div class="col-md-5" markdown="1" align="left" vertical-align="center"><br><img src="figs/shape_space.png" width="100%" /></div>
+					<div class="col-md-5" markdown="1" align="left" vertical-align="center"><p>*For this section, M is a 2-manifold and n=3. </p><br><br><img src="figs/shape_space.png" width="100%" /></div>
 					</textarea>
 				</section>
 
@@ -922,14 +928,17 @@
 					<div class="col-md-7" markdown="1" align="center" vertical-align="center">
 						<img src="figs/PI_feature_vector.png" width="70%" />
 						<div class = "fragment" data-fragment-index="2">
-							<div class="b" align="left"><div class="bbody" align="left"><b>Theorem 4 (Universal Approximation Theorem).</b> Let $\sigma: \R \rightarrow \R$ be a continuous non-polynomial function, $C$ a weak-* compact subset of $\mathcal{V}$ and $\psi:C \rightarrow \R$ a weak-* continuous function on $C$. Then for any $\varepsilon >0$, there exist $N \in \mathbb{N}$, $(h_k)_{k=1,\ldots,N}$ in $C_0(\R^n \times S^{n-1},\R)$, $(\beta_k) \in \R^N$ and $(c_k) \in \R^{N}$ such that for all $\mu \in C$:
+							<div class="b" align="left"><div class="bbody" align="left"><b>Theorem 4 (Universal Approximation Theorem) [1].</b> Let $\sigma: \R \rightarrow \R$ be a continuous non-polynomial function, $C$ a weak-* compact subset of $\mathcal{V}$ and $\psi:C \rightarrow \R$ a weak-* continuous function on $C$. Then for any $\varepsilon >0$, there exist $N \in \mathbb{N}$, $(h_k)_{k=1,\ldots,N}$ in $C_0(\R^n \times S^{n-1},\R)$, $(\beta_k) \in \R^N$ and $(c_k) \in \R^{N}$ such that for all $\mu \in C$:
 							\begin{equation*}
 							\left|\psi(\mu) - \sum_{k=1}^{r} c_k \sigma(\langle \mu, h_k \rangle + \beta_k) \right| \leq \varepsilon.
 							\end{equation*}
 							</div></div>
 						</div>
 					</div>
-					</div>
+					</div>                    
+					<div class="row">
+                        <p><sub>[1] Hartman & Charon. <em>SVarM: Linear support varifold machines for classification and regression on geometric data.</em></sub><br></p>
+                    </div>
 					</textarea>
 				</section>
 
@@ -958,13 +967,14 @@
 					<textarea data-template>
 					<h4 align="left">Regression on SMPL-X Parameters </h4><hr>
 					<div class="row">
-					<div class="col-md-6" markdown="1" align="left">
+					<div class="col-md-7" markdown="1" align="left">
 						<p>SMPL‐X [1] is a parametric human body model which takes parameters $p$ and produces a mesh with 10,475 vertices and a fixed simplicial structure.<br><br> From an arbitrary mesh, $q$,  our model predicts the SMPL-X parameters $\hat{p}$ such that$$\operatorname{SMPL-X}(\hat{p})\approx q.$$
-						 With only ~41k trainable parameters we attain a mean vertex error of 3.02cm.</p>
-						<p>Our accuracy is comparable to state-of-the-art methods [2], but requires $22\times$ less trainable parameters. <br><br>
+						We train our model with a subset the AMASS dataset which has corresponding ground-truth SMPL-X parameters. We test our trained model on a seperate set of unseen data from the AMASS dataset.<br><br>
+                        With only ~41k trainable parameters we attain a mean vertex error of 3.02cm.<br><br></p>
+						<p>Our accuracy is comparable to state-of-the-art methods (such as Arteq [2]), but requires 1/22nd of the trainable parameters. <br><br>
 					</p>
 					</div>
-					<div class="col-md-6" markdown="1" align="center"><img src="figs/autoencoder.png" width="60%" /><br><br><img src="figs/amass_faust.png" width="60%" /></div></div>
+					<div class="col-md-5" markdown="1" align="center"><img src="figs/autoencoder.png" width="75%" /><br><br><img src="figs/amass_faust.png" width="80%" /></div></div>
 				<div class="row"><hr>
 					<p align="left"><sub>[1] Pavlakos et al., "Expressive Body Capture: 3D Hands, Face, and Body from a Single Image" </sub><br>
 					<sub>[2] Feng et al., "Generalizing Neural Human Fitting to Unseen Poses With Articulated SE(3) Equivariance"</sub><br></p>
@@ -982,15 +992,15 @@
                     <textarea data-template>
                     <h4 align="left">Efficient Geodesic Solvers on Shape Spaces</h4><hr>
                     <div class="row">
-                        <div class="col-md-5" markdown="1" align="left">
-                            <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
+                        <div class="col-md-6" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Ongoing</p>
                             <p style="margin: 0; line-height: 1.35;"><sub>
                                 <em>Numerical Integration of Geodesic Shooting Equations for Invariant Sobolev Metrics on Curve and Surface Spaces [1]</em><br>
                                 - Fast geodesic initial-value solver for curves and surfaces<br>
                                 - 1–10% runtime while preserving conserved quantities<br>
-                                - Enables shooting based approach for boundary value problems<br>
-                                <img src="figs/bvp_hand_shooting.png" width="100%" /><br>
-                                - Improves scalability for parallel transport, tangent PCA, and geodesic regression
+                                - Improves scalability for parallel transport, tangent PCA, and geodesic regression<br>
+                                - Enables shooting based approach for boundary value problems<br><br>
+                                <img src="figs/bvp_hand_shooting.png" width="80%" /><br>
                             </sub></p>
                         </div>
                         <div class="col-md-1" markdown="1" align="left"></div>
@@ -1012,10 +1022,10 @@
                     <textarea data-template>
                     <h4 align="left">Optimal Transport for Measure Representations of Geometric Data</h4><hr>
                     <div class="row">
-                        <div class="col-md-5" markdown="1" align="left">
+                        <div class="col-md-6" markdown="1" align="left">
                             <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
-                            <p style="margin: 0; line-height: 1.35;"><sub>
-                                - Conic formulations for vector-valued optimal transport<br>
+                            <p style="margin: 0; line-height: 1.00;"><sub>
+                                - Conic formulations for vector-valued optimal transport<br><br>
                                  <img src="figs/current_representations.png" width="80%" /><br>
                                 - Unbalanced extensions of $Z$-Gromov-Wasserstein metrics [1]
                             </sub></p>
@@ -1023,7 +1033,7 @@
                         <div class="col-md-1" markdown="1" align="left"></div>
                         <div class="col-md-5" markdown="1" align="left">
                             <p style="margin: 0 0 3px 0; font-weight: 600;">Future</p>
-                            <p style="margin: 0; line-height: 1.35;"><sub>
+                            <p style="margin: 0; line-height: 1.00;"><sub>
                                 - Parameterization-blind OT data terms in relaxed geodesic matching:<br><br>
                                 $\inf\limits_{q\in C^\infty([0,1],\mathcal{I})} \displaystyle\int_0^1 G_{q(t)}(\partial_t q(t),\partial_t q(t))\,dt + \lambda_0 \Gamma(q(0), q_0) + \lambda_1 \Gamma(q(1), q_1)$
                             </sub></p>
@@ -1039,9 +1049,9 @@
                     <textarea data-template>
                     <h4 align="left">Geometric Measure-Based Deep Learning</h4><hr>
                     <div class="row">
-                        <div class="col-md-5" markdown="1" align="left">
+                        <div class="col-md-6" markdown="1" align="left">
                             <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
-                            <p style="margin: 0; line-height: 1.35;"><sub>
+                            <p style="margin: 0; line-height: 1.00;"><br><sub>
                             <em>Efficient Invariant Learning on Shapes and Geometric Measures [1]</em><br>
                             - Extends our architecture to be invariant to rigid motions <br>
                             - Imposes this invariance by restricting the space of test functions.
@@ -1050,7 +1060,7 @@
                         <div class="col-md-1" markdown="1" align="left"></div>
                         <div class="col-md-5" markdown="1" align="left">
                             <p style="margin: 0 0 3px 0; font-weight: 600;">Future</p>
-                            <p style="margin: 0; line-height: 1.35;"><sub>
+                            <p style="margin: 0; line-height: 1.00;"><sub>
                                 - Discretization-invariant latent spaces to model 4D data <br>
                                 - Incorporation of higher order information into our architectures
                             </sub></p>
@@ -1066,11 +1076,11 @@
                     <textarea data-template>
                     <h4 align="left">Interdisciplinary Applications of Geometric Data Analysis</h4><hr>
                     <div class="row">
-                        <div class="col-md-5" markdown="1" align="left">
+                        <div class="col-md-6" markdown="1" align="left">
                             <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
                             <p style="margin: 0; line-height: 1.35;"><sub>
                                 Morphology-based features for arrhythmia and cardiac risk stratification [1]<br>
-                                - Proposes an approach to produce low dimensional representations of shape features.
+                                - Proposes a framework for low dimensional representations of shape features.<br>
                                 - Analyzes the incorporation of these features into clinical risk models.
                             </sub></p>
                         </div>
@@ -1079,12 +1089,42 @@
                             <p style="margin: 0 0 3px 0; font-weight: 600;">Future</p>
                             <p style="margin: 0; line-height: 1.35;"><sub>
                                 - Scalable geometric pipelines for biomedicine, 3D vision, and physical sciences<br>
-                                - Open-source software and undergraduate/graduate research projects
+                                - Open-source software and undergraduate/graduate research projects<br>
+                                - Many oppurtunities for external funding 
                             </sub></p>
                         </div>
                     </div>
                     <div class="row" markdown="1" align="left"><hr>
                         <p align="left"><sub>[1] Yin, Hartman, Ahmad, et al. <em>Hidden in plain sight: what heart morphology reveals in arrhythmia</em></sub><br></p>
+                    </div>
+                    </textarea>
+                </section>
+
+                <section data-markdown>
+                    <textarea data-template>
+                    <h4 align="left">Selected References</h4><hr>
+                    <div class="row">
+                        <div class="col-md-9" markdown="1" align="left">
+                            <p style="margin: 0; line-height: 2.0;"><sub>
+                                <p align="left"><sub>[1] Hartman, Sukurdeep, Klassen, Charon, Bauer. <em>Elastic Shape Analysis of Surfaces with Second-Order Sobolev Metrics: A Comprehensive Numerical Framework,</em> International Journal of Computer Vision</sub><br></p>
+                                <p align="left"><sub>[2] Hartman & Charon. <em>SVarM: Linear support varifold machines for classification and regression on geometric data,</em> Journal of Machine Learning Research</sub><br></p>
+                                <p align="left"><sub>[3] Bauer, Hartman, Klassen. <em>The square root normal field distance and unbalanced optimal transport,</em> Applied Mathematics & Optimization</sub><br></p>
+                                <p align="left"><sub>[4] Hartman, Bauer, Klassen. <em>Square root normal fields for Lipschitz surfaces and the Wasserstein Fisher Rao metric,</em> SIAM Journal on Mathematical Analysis</sub><br></p>
+                                <p align="left"><sub>[5] Oliver, Hartman, Needham. <em>Conic Formulations of Transport Metrics for Unbalanced Measure Networks and Hypernetworks,</em> (Preprint)</sub><br></p>
+                                <p align="left"><sub>[6] Zouaouid, Cerqueirab, Arguillere, Bauer, Charon, Daoudi, Hartman. <em>Mesh-Agnostic Refinement Models for Latent Space Encoding of 3D Human Body Shapes,</em> (Preprint)</sub><br></p>
+                                <p align="left"><sub>[7] Yin, Ahmad, Hartman, Sukurdeep, Chen, Noh, Charon, Spragg, Trayanova. <em>AI-BASED SHAPE ANALYSIS CORRELATES LEFT ATRIAL APPENDAGE MORPHOLOGY WITH STROKE RISK IN PATIENTS WITH ATRIAL FIBRILLATION,</em> Heart Rhythm</sub><br></p>
+                                <p align="left"><sub>[8] Hartman, Jaramillo, Puelz, Doan, Molossi, Akula, Reaves-O'Neal, Sachdeva, Charon. <em>MORPHOLOGY-BASED CLUSTERING FOR RISK STRATIFICATION OF PATIENTS WITH ANOMALOUS AORTIC ORIGIN OF A RIGHT CORONARY,</em> Journal of the American College of Cardiology</sub><br></p>
+                            </sub></p>
+                        </div>
+                        <div class="col-md-3" markdown="1" align="center">
+                            <br>
+                            <p style="margin: 0; line-height: 1.35;" align="center"><sub align="center">
+                                <img src="figs/skulls.gif" width="100%" /><br>Thank you all for your attention!
+                            </sub></p>
+                        </div>
+                    </div>
+                    <div class="row" markdown="1" align="left"><hr>
+                        <p align="left"><sub>These slides are available at: <a href="https://emmanuel-hartman.github.io/Talks/Slides/Tufts26/talk.html">https://emmanuel-hartman.github.io/Talks/Slides/Tufts26/talk.html</a></sub><br></p>
                     </div>
                     </textarea>
                 </section>

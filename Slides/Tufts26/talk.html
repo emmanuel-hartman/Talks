@@ -266,7 +266,7 @@
 					<div class="col-md-4" align="center" markdown="1">
 					</div>
 					<div class="col-md-4" align="right" markdown="1">
-						<img src="figs/uh_red.png" height="120px" />
+						<img src="figs/tufts_blue.png" height="120px" />
 					</div>
 					</div>
 					</textarea>
@@ -351,49 +351,51 @@
                     </div>
                 </section>
 
-				<section data-markdown>
-					<textarea data-template>
-					<h4 align="left">Riemannian Shape Analysis</h4><hr>
-                    <div class="row" align="left">
-                    <p align="left">Model complex geometric data as points on an infinite dimensional non-Euclidean manifolds.</p>
-                    </div>
-                    <div class="row">
+                <section data-markdown>
+                    <textarea data-template>
+                <h4 align="left">Riemannian Shape Analysis</h4>
+                <hr>
+                <div class="row" align="left">
+                    <p align="left">Model complex geometric data as points on infinite-dimensional non-Euclidean manifolds.</p>
+                </div>
+                <div class="row" style="display: flex; align-items: center;">
                     <div class="col-md-4" markdown="1" align="center">
-                        <img src="figs/OptOrbits1.png" width="100%" />
+                        <img src="figs/OptOrbits1.png" width="100%" style="border-radius: 6px;" />
                     </div>
-                    <div class="col-md-1" markdown="1" align="center">
-                    </div>
-                    <div class="col-md-7" markdown="1" align="center">
-                    <div class="row" align="left">
-                        <div class="col-md-8" markdown="1" align="left">
-                        <p>Parameterization Invariance</p>
-                        <p align="left"><sub>The manifold of shape is defined as a quotient space which factors out reparameterization as well as rigid motions. </sub></p>
+                    <div class="col-md-7" markdown="1" style="padding-left: 36px;">
+                        <div class="row" style="display: flex; align-items: center; margin-bottom: 14px;">
+                            <div class="col-md-8" markdown="1" align="left" style="margin: 0;">
+                                <p style="margin: 0 0 3px 0; font-weight: 600;">Parameterization Invariance</p>
+                                <p style="margin: 0; line-height: 1.35;"><sub>Quotient space factoring out reparameterization and rigid motions.</sub></p>
+                            </div>
+                            <div class="col-md-4" markdown="1">
+                                <img src="figs/SPDA_0.png" width="30%" />
+                                <img src="figs/SPDA_2.png" width="30%" />
+                                <img src="figs/SPDA_orig.png" width="30%" />
+                            </div>
                         </div>
-                        <div class="col-md-4" markdown="1" align="left">
+                        <div class="row" style="display: flex; align-items: center; margin-bottom: 14px;">
+                            <div class="col-md-8" markdown="1" align="left" style="margin: 0;">
+                                <p style="margin: 0 0 3px 0; font-weight: 600;">Geodesic Distances</p>
+                                <p style="margin: 0; line-height: 1.35;"><sub>Minimal deformation energy measuring distance between shapes.</sub></p>
+                            </div>
+                            <div class="col-md-4" markdown="1" align="center">
+                                <img src="figs/skulls.gif" width="75%" style="border-radius: 6px; object-fit: contain;" />
+                            </div>
+                        </div>
+                        <div class="row" style="display: flex; align-items: center; margin-bottom: 0;">
+                            <div class="col-md-8" markdown="1" align="left" style="margin: 0;">
+                                <p style="margin: 0 0 3px 0; font-weight: 600;">Statistics</p>
+                                <p style="margin: 0; line-height: 1.35;"><sub>Enables computation of Fréchet means and tangent PCA.</sub></p>
+                            </div>
+                            <div class="col-md-4" markdown="1" align="center">
+                                <img src="figs/FrechetMean.png" width="75%" style="border-radius: 6px; object-fit: contain;" />
+                            </div>
                         </div>
                     </div>
-                    <div class="row" align="left">
-                        <div class="col-md-8" markdown="1" align="left">
-                        <p>Geodesic Distances</p>
-                        <p><sub>Measures minimal deformation energy to compute the distance between two shapes. </sub></p>
-                        </div>
-                        <div class="col-md-4" markdown="1" align="center">
-                            <img src="figs/skulls.gif" width="60%" />
-                        </div>
-                    </div>
-                    <div class="row" align="left">
-                        <div class="col-md-8" markdown="1" align="left">
-                        <p>Statistics</p>
-                        <p><sub>Enables computation of Frechet means and tangent PCA. </sub></p>
-                        </div>
-                        <div class="col-md-4" markdown="1" align="center">
-                            <img src="figs/FrechetMean.png" width="60%" />
-                        </div>
-                    </div>
-                    </div>
-                    </div>
-					</textarea>
-				</section>
+                </div>
+                </textarea>
+                </section>
 
                 <!-- Outline 2 of 4: Riemannian Shape Analysis greyed out -->
                 <section>
@@ -470,14 +472,26 @@
 
 				<section data-markdown>
 					<textarea data-template>
-					<h4 align="left">Optimal Transport</h4><hr>
+					<h4 align="left">(Unbalanced) Optimal Transport</h4><hr>
                     <div class="row">
-                    <div class="col-md-7" markdown="1" align="center">
+                    <div class="col-md-6" markdown="1" " align="left" style="margin: 0;">                        
+                        <p style="margin: 0 0 3px 0; font-weight: 600;">Compare Distributions</p>
+                        <p style="margin: 0; line-height: 1.35;"><sub>Traditional optimal transport compares data modeled as probability distributions. Unbalanced OT enables the comparison of distributions with different total masses.</sub></p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;">Efficient Computation without Entropy Regularization</p>
+                        <p style="margin: 0; line-height: 1.35;"><sub>Rewriting unbalanced optimal transport problems as a lift into the cone informs algorithms which can efficiently compute distances without the need for entropic regularization.</sub></p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;">Unbalanced Network Analysis</p>
+                        <p style="margin: 0; line-height: 1.35;"><sub>These ideas can be extended to measure networks and hyper-networks with provably better robustness to noise.</sub></p>
                     </div>
                     <div class="col-md-1" markdown="1" align="center">
                     </div>
-                    <div class="col-md-4" markdown="1" align="center">
-                        <img src="figs/gorilla0_convex.png" width="40%" /><br>
+                    <div class="col-md-5" markdown="1" align="center">
+                        <img src="figs/WFRgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures"><br>
+                        <div class="pfigrow">
+                            <img src="figs/lake.png" alt="Lake at sunset">
+                            <img src="figs/venice.png" alt="Venice canal">
+                            <img src="figs/transfered.png" alt="Lake with colors transferred from Venice">
+                        </div><br>
+                        <img src="figs/network_OT.png" alt="Wasserstein-Fisher-Rao transport of two measures">
                     </div>
                     </div>
 					</textarea>
@@ -533,7 +547,7 @@
                                     <div class="pfigs">
                                         <img src="figs/separator.png" alt="Linear separator on the space of varifolds">
                                     </div>
-                                    <div class="pfigs">
+									<div class="pfigs">
                                         <img src="figs/GA.png" alt="Linear separator on the space of varifolds">
                                     </div>
                                 </div>
@@ -558,7 +572,33 @@
 
 				<section data-markdown>
 					<textarea data-template>
-					<h4 align="left">Invariant Geometric Deep Learning</h4><hr>
+					<h4 align="left">Invariant Geometric Deep Learning</h4><hr>                    
+                    <div class="row">
+                        <p>Designing architectures that learn intrinsic shape properties that are unaffected by mesh sampling, node ordering, or coordinate charts.</p>
+                    <div class="col-md-6" markdown="1" " align="left" style="margin: 0;">                        
+                        <p style="margin: 0 0 3px 0; font-weight: 600;">High Dimensional Data</p>
+                        <p style="margin: 0; line-height: 1.35;"><sub>Detailed representations require dense representations requiring high dimensional representations.</sub></p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;">Variable Size of Samples</p>
+                        <p style="margin: 0; line-height: 1.35;"><sub>A priori, individual data points in geometric data sets do not have a fixed dimension.</sub></p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;">Shape Preserving Variability</p>
+                        <p style="margin: 0; line-height: 1.35;"><sub>Sampling and reparameterization alter data without changing the shape. Addressing this requires that our architecture is invariant to this high (theoretically infinite) group.</sub></p>
+                    </div>
+                    <div class="col-md-1" markdown="1" align="center">
+                    </div>
+                    <div class="col-md-5" markdown="1" align="center">
+						<iframe
+							src="LAA_sbs2.html"
+							width="100%"
+							height="150px"
+							style="border:none;">
+						</iframe>
+						<div class="row">
+							<div class="col-md-6" markdown="1" align="left" vertical-align="center"><p>Vertices: 1430 <br> Faces: 2865</p></div>
+							<div class="col-md-6" markdown="1" align="left" vertical-align="center"><p>Vertices: 10252 <br> Faces: 20532</p></div>
+						</div>
+						<img src="figs/PI_feature_vector.png" width="100%" />
+                    </div>
+                    </div>
 					</textarea>
 				</section>
 
@@ -680,7 +720,7 @@
 						<div class="row" align="left">
 						<div class="col-md-5" markdown="1" align="left">
 						<p>
-						Our goal now is to equip the manifold $\Imm$ with a Riemannian metric $G$ that is invariant to the the action of $\Diff$ i.e.
+						Our goal now is to equip the manifold $\Imm$ with a Riemannian metric $G$ that is invariant to the action of $\Diff$ i.e.
 						\begin{multline}
 						\text{for }  q\in \Imm, \; h,k\in T_q\Imm, \; \gamma\in\Diff,\\\qquad
 						G_q(h,k)=G_{q\circ \gamma}(h\circ\gamma,k\circ\gamma). \qquad (*)
@@ -698,7 +738,7 @@
 							<span class="fragment current-visible" align="left">
 								<p align="center"><b>Parameterization Invariant L$^2$</b></p><br>
 								<p>
-								A straightforward metric statisfying (*) is
+								A straightforward metric satisfying (*) is
 								$$G_q(h,k) = \int_M \langle h,k\rangle \, d\vol_q.$$
 								</p>
 								<p>
@@ -730,7 +770,7 @@
 						<small>[3] Klassen, Michor. <i>Closed surfaces with different shapes that are indistinguishable by the SRNF</i></small><br>
 						<small>[4] Hartman, Bauer, Klassen. <i>Square root normal fields for Lipschitz surfaces and the Wasserstein Fisher Rao metric</i></small><br>
 						<small>[5] Su, Bauer, Preston, Laga, Klassen. <i>Shape analysis of surfaces using general elastic metrics</i></small><br>
-						<small>[6] Hartman, Sukurdeep, Klassen, Charon, Bauer. <i>Elastic shape analysis of surfaces with second-order sobolev metrics: a comprehensive numerical framework</i></small><br>
+						<small>[6] Hartman, Sukurdeep, Klassen, Charon, Bauer. <i>Elastic shape analysis of surfaces with second-order Sobolev metrics: a comprehensive numerical framework</i></small><br>
 						<small>+ many more</i></small></p>
 						</div>
 					</textarea>
@@ -743,7 +783,7 @@
 						<div class="row">
 						<div class="col-md-8" markdown="1" align="left">
 						<p>
-						The geodesic (psuedo) distance associated with $G$ on $\Imm$ is given by
+						The geodesic (pseudo) distance associated with $G$ on $\Imm$ is given by
 						\begin{multline*}
 						d^{\Imm}(q_0,q_1)=\inf\limits_{q\in \mathcal{P}_{q_0}^{q_1}} \int_0^1\sqrt{G_{q(t)}(\partial_t q(t),\partial_t q(t))} dt\\
 						\text{ where }
@@ -771,12 +811,12 @@
 						<div class="row">
 							<div class="col-md-8" markdown="1" align="left">
 								<p>
-								A loss $\Gamma:\Imm\times\Imm \to \R$ is consider parameterization-blind if 
+								A loss $\Gamma:\Imm\times\Imm \to \R$ is considered parameterization-blind if 
 								\begin{multline}
 								\text{for }  p,q\in \Imm, \gamma_0,\gamma_1\in\Diff, \qquad
 								\Gamma(p,q) = \Gamma(p\circ\gamma_0,q\circ\gamma_1).\qquad (**)
 								\end{multline}
-								Such a loss enables a relaxed matchinbg approach where optimization is taken of over all paths in $\Imm$ with an additional parameterization-blind loss between the endpoints of the path and the source and target shape. This relaxed problem is given by<br><br>
+								Such a loss enables a relaxed matching approach where optimization is taken over all paths in $\Imm$ with an additional parameterization-blind loss between the endpoints of the path and the source and target shape. This relaxed problem is given by<br><br>
 								$\inf\limits_{q\in C^\infty([0,1],\Imm)} \displaystyle\int_0^1 G_{q(t)}(\partial_t q(t),\partial_t q(t)) dt + \lambda_0 \Gamma(q(0), q_0) + \lambda_1 \Gamma(q(1), q_1)$.
 							</div>
 							<div class="col-md-4" markdown="1" align="center">
@@ -794,8 +834,8 @@
 				<div class="fragment" data-fragment-index="2"><div class="b" align="left"><div class="bbody" align="left"><b>Theorem 1.</b> For any $q\in \mathcal{I}$ and $\gamma\in\mathcal{D}$, it holds that $ \mu_{q\circ\gamma}=\mu_q$.
 				Consequently, one obtains a well-defined map $[q] \in \mathcal{S} \mapsto \mu_q \in \mathcal{V}$ which, in addition, is injective.
 				</div></div></div>
-				<div class="fragment" data-fragment-index="3"><p><br>We can equip the space $\mathcal{V}$ with and RKHS norm denoted by $\|\cdot\|_\mathcal{V}$.
-				The computation of this norm can be made very effecient in practice, making it a natural candidate for a parameterization blind data loss term.
+				<div class="fragment" data-fragment-index="3"><p><br>We can equip the space $\mathcal{V}$ with an RKHS norm denoted by $\|\cdot\|_\mathcal{V}$.
+				The computation of this norm can be made very efficient in practice, making it a natural candidate for a parameterization-blind data loss term.
 				</p></div></div>
 				<div class="col-md-6" markdown="1" align="center" vertical-align="center"><img src="figs/varifold_representations2.png" width="30%" /><p>$\qquad$</p><img src="figs/curve_vari.png" width="20%" /> <p><br>$$ \qquad\mu_q \approx \sum_{f\in F}a_f \delta_{(c_f,n_f)}$$</p><br><br> <img src="figs/varifold_representations.png" width="100%" /></div>
 				</div>
@@ -906,7 +946,7 @@
 					</div>
 					<div class="col-md-5" align="center" style="flex:0 0 35%; font-size:0.45em;">
 					<img class="fragment fade-up" data-fragment-index="2" src="figs/flavia.png" width="90%" /> <br><br>
-					<sub><em>The first two principle components of $\Psi^\theta(\mu)$ for the testing set along with selected examples from the data.</em></sub>
+					<sub><em>The first two principal components of $\Psi^\theta(\mu)$ for the testing set along with selected examples from the data.</em></sub>
 					<div class="fragment fade-up" data-fragment-index="4">
 					</div>
 					</div>
@@ -938,32 +978,116 @@
 					</textarea>
 				</section>
                 
-				<section data-markdown>
-					<textarea data-template>
-					<h4 align="left">Effecient Solvers For Geodesics in the Space of Shapes</h4><hr>
-					</textarea>
-				</section>
+                <section data-markdown>
+                    <textarea data-template>
+                    <h4 align="left">Efficient Geodesic Solvers on Shape Spaces</h4><hr>
+                    <div class="row">
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                                <em>Numerical Integration of Geodesic Shooting Equations for Invariant Sobolev Metrics on Curve and Surface Spaces [1]</em><br>
+                                - Fast geodesic initial-value solver for curves and surfaces<br>
+                                - 1–10% runtime while preserving conserved quantities<br>
+                                - Enables shooting based approach for boundary value problems<br>
+                                <img src="figs/bvp_hand_shooting.png" width="100%" /><br>
+                                - Improves scalability for parallel transport, tangent PCA, and geodesic regression
+                            </sub></p>
+                        </div>
+                        <div class="col-md-1" markdown="1" align="left"></div>
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Future</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                                - Physics-informed neural networks (PINNs) and digital twins for scalable Riemannian shape analysis<br><br>
+                                - Higher-order curve and surface discretizations for sharper convergence on high-order metrics
+                            </sub></p>
+                        </div>
+                    </div>
+                    <div class="row" markdown="1" align="left"><hr>
+                        <p align="left"><sub>[1] Samundra Regmi, Emmanuel Hartman, Andreas Mang, and Nicolas Charon. <em>Numerical Integration of Geodesic Shooting Equations for Invariant Sobolev Metrics on Curve and Surface Spaces</em></sub><br></p>
+                    </div>
+                    </textarea>
+                </section>
 
-				<section data-markdown>
-					<textarea data-template>
-					<h4 align="left">Optimal Transport for Measure Representations of Geometric Data</h4><hr>
-					</textarea>
-				</section>
-                
-				<section data-markdown>
-					<textarea data-template>
-					<h4 align="left">Continued Work With (Geometric) Measure Based Deep Learning </h4><hr>
-					</textarea>
-				</section>
-                
-				<section data-markdown>
-					<textarea data-template>
-					<h4 align="left">Further Applications of Geometric Data Analysis</h4><hr>
-					</textarea>
-				</section>
+                <section data-markdown>
+                    <textarea data-template>
+                    <h4 align="left">Optimal Transport for Measure Representations of Geometric Data</h4><hr>
+                    <div class="row">
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                                - Conic formulations for vector-valued optimal transport<br>
+                                 <img src="figs/current_representations.png" width="80%" /><br>
+                                - Unbalanced extensions of $Z$-Gromov-Wasserstein metrics [1]
+                            </sub></p>
+                        </div>
+                        <div class="col-md-1" markdown="1" align="left"></div>
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Future</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                                - Parameterization-blind OT data terms in relaxed geodesic matching:<br><br>
+                                $\inf\limits_{q\in C^\infty([0,1],\mathcal{I})} \displaystyle\int_0^1 G_{q(t)}(\partial_t q(t),\partial_t q(t))\,dt + \lambda_0 \Gamma(q(0), q_0) + \lambda_1 \Gamma(q(1), q_1)$
+                            </sub></p>
+                        </div>
+                    </div>
+                    <div class="row" markdown="1" align="left"><hr>
+                        <p align="left"><sub>[1] Martin Bauer, Facundo Mémoli, Tom Needham, Mao Nishino, <em>The Z-Gromov-Wasserstein Distance</em></sub></p>
+                    </div>
+                    </textarea>
+                </section>
 
+                <section data-markdown>
+                    <textarea data-template>
+                    <h4 align="left">Geometric Measure-Based Deep Learning</h4><hr>
+                    <div class="row">
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                            <em>Efficient Invariant Learning on Shapes and Geometric Measures [1]</em><br>
+                            - Extends our architecture to be invariant to rigid motions <br>
+                            - Imposes this invariance by restricting the space of test functions.
+                            </sub></p>
+                        </div>
+                        <div class="col-md-1" markdown="1" align="left"></div>
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Future</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                                - Discretization-invariant latent spaces to model 4D data <br>
+                                - Incorporation of higher order information into our architectures
+                            </sub></p>
+                        </div>
+                    </div>
+                    <div class="row" markdown="1" align="left"><hr>
+                        <p align="left"><sub>[1] Murad Hossen, Emmanuel Hartman, and Nicolas Charon. <em>Efficient Invariant Learning on Shapes and Geometric Measures</em></sub><br></p>
+                    </div>
+                    </textarea>
+                </section>
 
-
+                <section data-markdown>
+                    <textarea data-template>
+                    <h4 align="left">Interdisciplinary Applications of Geometric Data Analysis</h4><hr>
+                    <div class="row">
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Ongoing</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                                Morphology-based features for arrhythmia and cardiac risk stratification [1]<br>
+                                - Proposes an approach to produce low dimensional representations of shape features.
+                                - Analyzes the incorporation of these features into clinical risk models.
+                            </sub></p>
+                        </div>
+                        <div class="col-md-1" markdown="1" align="left"></div>
+                        <div class="col-md-5" markdown="1" align="left">
+                            <p style="margin: 0 0 3px 0; font-weight: 600;">Future</p>
+                            <p style="margin: 0; line-height: 1.35;"><sub>
+                                - Scalable geometric pipelines for biomedicine, 3D vision, and physical sciences<br>
+                                - Open-source software and undergraduate/graduate research projects
+                            </sub></p>
+                        </div>
+                    </div>
+                    <div class="row" markdown="1" align="left"><hr>
+                        <p align="left"><sub>[1] Yin, Hartman, Ahmad, et al. <em>Hidden in plain sight: what heart morphology reveals in arrhythmia</em></sub><br></p>
+                    </div>
+                    </textarea>
+                </section>
 			</div>
 		</div>
 

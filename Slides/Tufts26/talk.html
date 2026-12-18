@@ -261,14 +261,25 @@
 					</div>
 					<div class="row" style="margin-top: 100px;">
 					<div class="col-md-4" align="left" markdown="1">
-						<img src="figs/nsf.png" height="120px" />
 					</div>
 					<div class="col-md-4" align="center" markdown="1">
-					</div>
-					<div class="col-md-4" align="right" markdown="1">
 						<img src="figs/tufts_blue.png" height="120px" />
 					</div>
+					<div class="col-md-4" align="right" markdown="1">
 					</div>
+					</div>
+					</textarea>
+				</section>
+
+				<section data-markdown>
+					<textarea data-template>
+					<h4 align="left">Geometric Data</h4>
+					<div class="row">
+					<div class="col-md-6" align="right" markdown="1">
+					</div>
+					<div class="col-md-6" align="right" markdown="1">
+					</div>
+                    </div>
 					</textarea>
 				</section>
 
@@ -477,22 +488,28 @@
                     <div class="col-md-6" markdown="1" " align="left" style="margin: 0;">                        
                         <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Compare Distributions</p>
                         <p style="margin: 0; line-height: 1.35;"><sub>Traditional optimal transport compares data modeled as probability distributions. Unbalanced OT enables the comparison of distributions with different total masses.</sub></p>
-                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Efficient Computation without Entropy Regularization</p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Efficient Computation without Entropy Regularization [1]</p>
                         <p style="margin: 0; line-height: 1.35;"><sub>Rewriting unbalanced optimal transport problems as a lift into the cone informs algorithms which can efficiently compute distances without the need for entropic regularization.</sub></p>
-                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Unbalanced Network Analysis</p>
+                        <p style="margin: 0 0 3px 0; font-weight: 600;"><br>Unbalanced Network Analysis [2]</p>
                         <p style="margin: 0; line-height: 1.35;"><sub>These ideas can be extended to measure networks and hyper-networks with provably better robustness to noise.</sub></p>
                     </div>
-                    <div class="col-md-1" markdown="1" align="center">
+                    <div class="col-md-6" markdown="1" align="center">
+                    <div class="col-md-6" markdown="1" align="center">
+                        <img src="figs/OTgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures"><br>
+                        <img src="figs/WFRgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures">
                     </div>
-                    <div class="col-md-5" markdown="1" align="center">
-                        <img src="figs/WFRgif.gif" alt="Wasserstein-Fisher-Rao transport of two measures"><br>
-                        <div class="pfigrow">
-                            <img src="figs/lake.png" alt="Lake at sunset">
-                            <img src="figs/venice.png" alt="Venice canal">
-                            <img src="figs/transfered.png" alt="Lake with colors transferred from Venice">
-                        </div><br>
-                        <img src="figs/network_OT.png" alt="Wasserstein-Fisher-Rao transport of two measures">
+                    <div class="col-md-6" markdown="1" align="center">
+                            <img src="figs/lake.png" width="45%" alt="Lake at sunset">
+                            <img src="figs/venice.png" width="45%" alt="Venice canal"><br>
+                            <img src="figs/transfered.png" width="45%"  alt="Lake with colors transferred from Venice"><br><br>
                     </div>
+                    <img src="figs/network_OT.png" width="75%" alt="Wasserstein-Fisher-Rao transport of two measures">
+                    </div>
+                    </div>
+                    <div class="row" align="left">
+                        <hr>
+                        <p align="left"><sub>[1] Bauer, Hartman, Klassen. <em>The square root normal field distance and unbalanced optimal transport</em><br>
+                        [2] Oliver, Hartman, Needham. <em>Conic Formulations of Transport Metrics for Unbalanced Measure Networks and Hypernetworks</em></sub><br></p>
                     </div>
 					</textarea>
 				</section>
@@ -833,7 +850,7 @@
 				</section>
 				<section data-markdown>
 				<textarea data-template>
-				<h4 align="left">Varifold Representations of Geometric Data$^{1,2,3,4}$</h4><hr>
+				<h4 align="left">Varifold Representations of Geometric Data [1,2,3]</h4><hr>
 				<div class="row">
 				<div class="col-md-6" markdown="1" align="left" vertical-align="center"><p>   We consider the space of varifolds, $\mathcal{V}$, given by the positive Radon measure on $\R^3 \times S^2$ where $S^2$ denotes the unit sphere.<br><br>
 				Any $q\in \mathcal{I}$ can be canonically mapped to a varifold given by the pushforward measure $\mu_q : =(q,v_q)_*\vol_q \in \mathcal{V}$ where $v_q$ denotes the unit normal vector field and $\vol_q$ is the area measure on $M$.</p><br>
@@ -850,8 +867,7 @@
 				<div class="row">
 				<p align="left"><sub>[1] Charon & Trouvé. "The varifold representation of nonoriented shapes for diffeomorphic registration."</sub><br>
 				<sub>[2] Kaltenmark, et al. "A general framework for curve and surface comparison and registration with oriented varifolds."</sub><br>
-				<sub>[3] Feydy et al. "Optimal transport for diffeomorphic registration"</sub><br>
-				<sub>[4] Roussillon & Glaunès. "Representation of surfaces with normal cycles and application to surface registration."</sub><br></p>
+				<sub>[3] Feydy et al. "Optimal transport for diffeomorphic registration"</sub><br></p>
 				</div>
 				</textarea>
 				</section>		
@@ -870,6 +886,26 @@
 							<div class="col-md-3" markdown="1" align="left"><img src="figs/faces.gif" width="75%"/> <img src="figs/skulls.gif" width="75%" /></div>
 							</div><hr><p align="left"><sub>[1] Hartman, Sukurdeep et al. “Elastic Shape Analysis of Surfaces with Second-Order Sobolev Metrics: A Comprehensive Numerical Framework”.</sub><br></p>
 					</textarea>
+				</section>		
+
+
+				<section data-markdown>
+					<textarea data-template>
+						<h4 align="left">Shape Statistics with Respect to H$^2$ metrics</h4><hr>
+                            <div class="row">
+                                <div class="col-md-4" markdown="1" align="left">
+                                    <p>In addition to the relaxed matching framework,  with respect to our family of second order sobolev metrics we implement methods for:</p><br><br>
+                                    <p>- solving geodesic initial value problems.<br><br><p>
+                                    <p>- computing Frechet means.<br><br><p></p>
+                                    <p>- performing tangent PCA.<br><br><p>
+                                    <p>- performing parallel transport.<br><br><p>
+                                </div>
+                                <div class="col-md-4" markdown="1" align="center"><img src="figs/FrechetMean.png" width="50%" /><br><br><br><img src="figs/PCA_CoMA.png" width="100%" /></div>
+                                <div class="col-md-4" markdown="1" align="left"><img src="figs/cats_mt.gif" width="60%" /><br><br><img src="figs/mt.gif" width="100%" /></div>
+                            </div>
+							</div><hr><p align="left"><sub>[1] Hartman, Sukurdeep et al. “Elastic Shape Analysis of Surfaces with Second-Order Sobolev Metrics: A Comprehensive Numerical Framework”.</sub><br>
+                            <sub>[1] Hartman, Pierson et al. “Basis restricted elastic shape analysis on the space of unregistered surfaces”.</sub></p>
+					</textarea>
 				</section>
 		
 
@@ -881,7 +917,7 @@
 
 				<section data-markdown>
 					<textarea data-template>
-					<h4 align="left">Varifold Representations of Geometric Data$^{1,2,3,4}$</h4><hr>
+					<h4 align="left">Varifold Representations of Geometric Data [1,2,3]</h4><hr>
 					<div class="row">
 					<div class="col-md-6" markdown="1" align="left" vertical-align="center"><p> We consider the space of varifolds, $\mathcal{V}$, given by the positive Radon measure on $\R^n \times S^{n-1}$.<br><br>
 					Any $q\in \mathcal{I}$ can be canonically mapped to a varifold given by the pushforward measure $\mu_q : =(q,v_q)_*\vol_q \in \mathcal{V}$ where $v_q$ denotes the unit normal vector field and $\vol_q$ is the area measure on $M$.</p><br>
@@ -895,8 +931,7 @@
 					<div class="row"><hr>
 					<p align="left"><sub>[1] Charon & Trouvé. "The varifold representation of nonoriented shapes for diffeomorphic registration."</sub><br>
 					<sub>[2] Kaltenmark, et al. "A general framework for curve and surface comparison and registration with oriented varifolds."</sub><br>
-					<sub>[3] Feydy et al. "Optimal transport for diffeomorphic registration"</sub><br>
-					<sub>[4] Roussillon & Glaunès. "Representation of surfaces with normal cycles and application to surface registration."</sub><br></p>
+					<sub>[3] Feydy et al. "Optimal transport for diffeomorphic registration"</sub><br></p>
 					</div>
 					</textarea>
 				</section>
@@ -954,10 +989,10 @@
 					<p class="fragment fade-up" data-fragment-index="4" style="margin:0;">With ~15k trainable parameters this method attains an accuracy of 98%. </p>
 					</div>
 					<div class="col-md-5" align="center" style="flex:0 0 35%; font-size:0.45em;">
-					<img class="fragment fade-up" data-fragment-index="2" src="figs/flavia.png" width="90%" /> <br><br>
+                    <div class="fragment fade-up" data-fragment-index="2">
+					<img src="figs/flavia.png" width="90%" /> <br><br>
 					<sub><em>The first two principal components of $\Psi^\theta(\mu)$ for the testing set along with selected examples from the data.</em></sub>
-					<div class="fragment fade-up" data-fragment-index="4">
-					</div>
+                    </div>
 					</div>
 					</div>
 					</textarea>
@@ -1108,12 +1143,13 @@
                             <p style="margin: 0; line-height: 2.0;"><sub>
                                 <p align="left"><sub>[1] Hartman, Sukurdeep, Klassen, Charon, Bauer. <em>Elastic Shape Analysis of Surfaces with Second-Order Sobolev Metrics: A Comprehensive Numerical Framework,</em> International Journal of Computer Vision</sub><br></p>
                                 <p align="left"><sub>[2] Hartman & Charon. <em>SVarM: Linear support varifold machines for classification and regression on geometric data,</em> Journal of Machine Learning Research</sub><br></p>
-                                <p align="left"><sub>[3] Bauer, Hartman, Klassen. <em>The square root normal field distance and unbalanced optimal transport,</em> Applied Mathematics & Optimization</sub><br></p>
-                                <p align="left"><sub>[4] Hartman, Bauer, Klassen. <em>Square root normal fields for Lipschitz surfaces and the Wasserstein Fisher Rao metric,</em> SIAM Journal on Mathematical Analysis</sub><br></p>
-                                <p align="left"><sub>[5] Oliver, Hartman, Needham. <em>Conic Formulations of Transport Metrics for Unbalanced Measure Networks and Hypernetworks,</em> (Preprint)</sub><br></p>
-                                <p align="left"><sub>[6] Zouaouid, Cerqueirab, Arguillere, Bauer, Charon, Daoudi, Hartman. <em>Mesh-Agnostic Refinement Models for Latent Space Encoding of 3D Human Body Shapes,</em> (Preprint)</sub><br></p>
-                                <p align="left"><sub>[7] Yin, Ahmad, Hartman, Sukurdeep, Chen, Noh, Charon, Spragg, Trayanova. <em>AI-BASED SHAPE ANALYSIS CORRELATES LEFT ATRIAL APPENDAGE MORPHOLOGY WITH STROKE RISK IN PATIENTS WITH ATRIAL FIBRILLATION,</em> Heart Rhythm</sub><br></p>
-                                <p align="left"><sub>[8] Hartman, Jaramillo, Puelz, Doan, Molossi, Akula, Reaves-O'Neal, Sachdeva, Charon. <em>MORPHOLOGY-BASED CLUSTERING FOR RISK STRATIFICATION OF PATIENTS WITH ANOMALOUS AORTIC ORIGIN OF A RIGHT CORONARY,</em> Journal of the American College of Cardiology</sub><br></p>
+                                <p align="left"><sub>[3] Hartman, Pierson, Bauer, Daoudi, Charon. <em>Basis restricted elastic shape analysis on the space of unregistered surfaces,</em> International Journal of Computer Vision</sub><br></p>
+                                <p align="left"><sub>[4] Bauer, Hartman, Klassen. <em>The square root normal field distance and unbalanced optimal transport,</em> Applied Mathematics & Optimization</sub><br></p>
+                                <p align="left"><sub>[5] Hartman, Bauer, Klassen. <em>Square root normal fields for Lipschitz surfaces and the Wasserstein Fisher Rao metric,</em> SIAM Journal on Mathematical Analysis</sub><br></p>
+                                <p align="left"><sub>[6] Oliver, Hartman, Needham. <em>Conic Formulations of Transport Metrics for Unbalanced Measure Networks and Hypernetworks,</em> (Preprint)</sub><br></p>
+                                <p align="left"><sub>[7] Zouaouid, Cerqueirab, Arguillere, Bauer, Charon, Daoudi, Hartman. <em>Mesh-Agnostic Refinement Models for Latent Space Encoding of 3D Human Body Shapes,</em> (Preprint)</sub><br></p>
+                                <p align="left"><sub>[8] Yin, Ahmad, Hartman, Sukurdeep, Chen, Noh, Charon, Spragg, Trayanova. <em>AI-BASED SHAPE ANALYSIS CORRELATES LEFT ATRIAL APPENDAGE MORPHOLOGY WITH STROKE RISK IN PATIENTS WITH ATRIAL FIBRILLATION,</em> Heart Rhythm</sub><br></p>
+                                <p align="left"><sub>[9] Hartman, Jaramillo, Puelz, Doan, Molossi, Akula, Reaves-O'Neal, Sachdeva, Charon. <em>MORPHOLOGY-BASED CLUSTERING FOR RISK STRATIFICATION OF PATIENTS WITH ANOMALOUS AORTIC ORIGIN OF A RIGHT CORONARY,</em> Journal of the American College of Cardiology</sub><br></p>
                             </sub></p>
                         </div>
                         <div class="col-md-3" markdown="1" align="center">

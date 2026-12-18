@@ -275,9 +275,52 @@
 					<textarea data-template>
 					<h4 align="left">Geometric Data</h4>
 					<div class="row">
-					<div class="col-md-6" align="right" markdown="1">
+					<div class="col-md-4" align="right" markdown="1">
+					<div class="row">                        
+						<iframe
+							src="skull.html"
+							width="100%"
+							height="300px"
+							style="border:none;">
+						</iframe>
+                    </div>
+					<div class="row" align="center">
+						<img src="figs/segmentation.png" width="100%"/>
+						<img src="figs/leaves.png" width="60%"/>
+                    </div>
 					</div>
-					<div class="col-md-6" align="right" markdown="1">
+					<div class="col-md-4" align="center" markdown="1">
+					<div class="row">                          
+							<div style="position:relative; width:100%; height:300px;">
+						    <iframe
+						        src="titan.html"
+						        width="100%"
+						        height="300px"
+						        style="border:none; position:absolute; top:0; left:0; z-index:1;">
+						    </iframe>
+						    <img
+						        src="figs/titan.gif"
+						        height="150"
+						        style="position:absolute;
+						               top:10px;
+						               left:10px;
+						               z-index:10;
+						               pointer-events:none;">
+						</div>
+                    </div>
+					<div class="row">                        
+						<img src="figs/ct_heart.png" width="70%"/><br>
+						<img src="figs/DTI.jpg" width="90%"/>
+                    </div>
+					</div>
+					<div class="col-md-4" align="left" markdown="1">
+					<div class="row">     
+						<img src="figs/neurons.png" width="70%"/>
+						<img src="figs/graphs_from_images.png" width="70%"/>
+                    </div>
+					<div class="row">
+						<img src="figs/networks.png" width="70%"/>
+                    </div>
 					</div>
                     </div>
 					</textarea>
@@ -757,6 +800,7 @@
 						<div class="col-md-6" markdown="1" align="center">
 						 <div class="r-stack">
 							<span class="fragment fade-out">
+                                <img src="figs/pt_surfaces_field.png" width="50%" />
 							</span>
 							<span class="fragment current-visible" align="left">
 								<p align="center"><b>Parameterization Invariant L$^2$</b></p><br>
@@ -894,17 +938,24 @@
 						<h4 align="left">Shape Statistics with Respect to H$^2$ metrics</h4><hr>
                             <div class="row">
                                 <div class="col-md-4" markdown="1" align="left">
-                                    <p>In addition to the relaxed matching framework,  with respect to our family of second order sobolev metrics we implement methods for:</p><br><br>
+                                    <p>Additionally, we implement methods for:</p><br>
                                     <p>- solving geodesic initial value problems.<br><br><p>
                                     <p>- computing Frechet means.<br><br><p></p>
                                     <p>- performing tangent PCA.<br><br><p>
-                                    <p>- performing parallel transport.<br><br><p>
+                                    <p>- performing parallel transport.<br><br><p><img src="figs/FrechetMean.png" width="50%" />
                                 </div>
-                                <div class="col-md-4" markdown="1" align="center"><img src="figs/FrechetMean.png" width="50%" /><br><br><br><img src="figs/PCA_CoMA.png" width="100%" /></div>
-                                <div class="col-md-4" markdown="1" align="left"><img src="figs/cats_mt.gif" width="60%" /><br><br><img src="figs/mt.gif" width="100%" /></div>
+                                <div class="col-md-8" markdown="1" align="left">
+                                <div class="row">
+                                <div class="col-md-6" markdown="1" align="center"><br><img src="figs/PCA_CoMA.png" width="100%" /></div>
+                                <div class="col-md-6" markdown="1" align="left"><img src="figs/cats_mt.gif" width="60%" />
+                                </div>
+                                </div>
+                                <div class="row">
+                                    <br><p>Our computational framework enables the computation of shape registration for high resolution meshes with arbitrary topology. <br><br> - Boundary value problems still requires ~5 minutes to compute<br><br> - Initial value problems require ~8-10 meshes<br><br> </p>
+                                </div>
                             </div>
 							</div><hr><p align="left"><sub>[1] Hartman, Sukurdeep et al. “Elastic Shape Analysis of Surfaces with Second-Order Sobolev Metrics: A Comprehensive Numerical Framework”.</sub><br>
-                            <sub>[1] Hartman, Pierson et al. “Basis restricted elastic shape analysis on the space of unregistered surfaces”.</sub></p>
+                            <sub>[2] Hartman, Pierson et al. “Basis restricted elastic shape analysis on the space of unregistered surfaces”.</sub></p>
 					</textarea>
 				</section>
 		
